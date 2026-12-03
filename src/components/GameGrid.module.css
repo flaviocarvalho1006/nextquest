@@ -1,0 +1,49 @@
+/* ==========================================================================
+   GAME GRID — GRELHA RESPONSIVA DE CARTÕES
+   ========================================================================== */
+
+.gridSection {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem 3.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.emptyState {
+  padding: 3.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: rgba(28, 39, 54, 0.45);
+  border: 1px solid rgba(186, 210, 234, 0.16);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .gridSection {
+    padding: 1.25rem 1.25rem 3rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

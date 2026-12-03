@@ -1,0 +1,201 @@
+/* ==========================================================================
+   VAULT — PÁGINA DO BACKLOG PESSOAL (MEU COFRE)
+   ========================================================================== */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.resetButton {
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 210, 234, 0.24);
+  background-color: rgba(28, 39, 54, 0.65);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.resetButton:hover {
+  border-color: rgba(196, 222, 246, 0.5);
+  color: var(--text-primary);
+  background-color: rgba(36, 50, 68, 0.85);
+}
+
+/* Paginação Numérica Local */
+.pagination {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2.5rem 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pageNavButton {
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 210, 234, 0.24);
+  background-color: rgba(28, 39, 54, 0.65);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.pageNavButton:hover:not(:disabled) {
+  border-color: rgba(136, 192, 208, 0.65);
+  background-color: rgba(36, 50, 68, 0.88);
+}
+
+.pageNavButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.pageNumberButton {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 210, 234, 0.2);
+  background-color: rgba(28, 39, 54, 0.5);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.pageNumberButton:hover {
+  border-color: rgba(196, 222, 246, 0.48);
+  color: var(--text-primary);
+}
+
+.pageNumberActive {
+  background-color: rgba(136, 192, 208, 0.24);
+  border-color: rgba(136, 192, 208, 0.75);
+  color: var(--accent-frost);
+}
+
+/* Estado Vazio do Cofre */
+.emptySection {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 3.5rem;
+}
+
+.emptyCard {
+  padding: 4rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: rgba(28, 39, 54, 0.45);
+  border: 1px solid rgba(186, 210, 234, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.emptyText {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.emptyActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.primaryLink {
+  height: 38px;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 224, 238, 0.4);
+  background: linear-gradient(180deg, #97cbd9 0%, #7bb4c5 100%);
+  color: #101824;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter var(--transition-fast);
+}
+
+.primaryLink:hover {
+  filter: brightness(1.06);
+}
+
+@media (max-width: 860px) {
+  .header {
+    padding: 1.5rem 1.25rem 0.5rem;
+  }
+
+  .pagination {
+    padding: 0 1.25rem 3rem;
+  }
+
+  .emptySection {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+}

@@ -1,0 +1,100 @@
+/* ==========================================================================
+   NEXTQUEST — DESIGN SYSTEM GLOBAL (NORD FROST)
+   ========================================================================== */
+
+:root {
+  /* Superfícies & Fundos (Escandinavo Frio) */
+  --bg-primary: #161920;
+  --bg-surface: #1f242e;
+  --bg-elevated: #282f3c;
+  --bg-glass: rgba(31, 36, 46, 0.82);
+
+  /* Bordas & Divisórias */
+  --border-subtle: rgba(236, 239, 244, 0.08);
+  --border-focus: rgba(136, 192, 208, 0.55);
+
+  /* Tipografia & Hierarquia de Texto */
+  --text-primary: #eceff4;
+  --text-secondary: #9aa5b5;
+  --text-muted: #6c7789;
+
+  /* Acentos Nord Frost (Azul-Gelo & Estados Táticos) */
+  --accent-frost: #88c0d0;
+  --accent-frost-hover: #9fd0de;
+  --accent-frost-soft: rgba(136, 192, 208, 0.14);
+
+  /* Estados Semânticos (Cofre & Alertas) */
+  --status-success: #a3be8c;
+  --status-warning: #ebcb8b;
+  --status-danger: #bf616a;
+
+  /* Tipografia & Geometria */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --transition-fast: 0.2s ease;
+}
+
+/* Reset Limpo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-frost);
+  outline-offset: 2px;
+}

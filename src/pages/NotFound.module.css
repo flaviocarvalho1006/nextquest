@@ -1,0 +1,106 @@
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  max-width: 540px;
+  width: 100%;
+  padding: 3rem 2rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #232e3f 0%, #1b2433 100%);
+  border: 1px solid rgba(194, 216, 238, 0.24);
+  box-shadow: 0 14px 32px rgba(7, 11, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.errorCode {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent-frost);
+}
+
+.title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+
+.actions {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.primaryLink {
+  height: 40px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 224, 238, 0.4);
+  background: linear-gradient(180deg, #97cbd9 0%, #7bb4c5 100%);
+  color: #101824;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter var(--transition-fast);
+}
+
+.primaryLink:hover {
+  filter: brightness(1.06);
+}
+
+.secondaryLink {
+  height: 40px;
+  padding: 0 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 210, 234, 0.24);
+  background-color: rgba(28, 39, 54, 0.65);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.secondaryLink:hover {
+  border-color: rgba(136, 192, 208, 0.65);
+  background-color: rgba(36, 50, 68, 0.88);
+}

@@ -1,0 +1,261 @@
+/* ==========================================================================
+   GAME CARD — CARTÃO DE JOGO DO CATÁLOGO
+   ========================================================================== */
+
+.card {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    #232e3f 0%,
+    #1b2433 100%
+  );
+  border: 1px solid rgba(194, 216, 238, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 242, 255, 0.24),
+    inset 0 0 14px rgba(190, 216, 242, 0.08),
+    0 10px 24px rgba(7, 11, 18, 0.42);
+  overflow: hidden;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 232, 250, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 248, 255, 0.36),
+    inset 0 0 18px rgba(195, 222, 248, 0.14),
+    0 16px 32px rgba(6, 10, 18, 0.58);
+}
+
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Área Superior: Imagem de Capa + Sobreposições */
+.coverWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #141c28;
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .coverImage {
+  transform: scale(1.04);
+}
+
+/* Degradê inferior para leitura nítida dos badges sobre a imagem */
+.coverGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 23, 34, 0.22) 0%,
+    rgba(16, 23, 34, 0.05) 38%,
+    rgba(16, 23, 34, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+/* Botão Rápido de Guardar no Meu Cofre (Canto Superior Direito) */
+.vaultButton {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 25, 37, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(194, 216, 238, 0.32);
+  color: #dce8f5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 10, 18, 0.45);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.vaultButton:hover {
+  background: rgba(28, 41, 60, 0.94);
+  border-color: rgba(216, 236, 255, 0.65);
+  transform: scale(1.03);
+}
+
+.vaultButtonSaved {
+  background: rgba(136, 192, 208, 0.92);
+  border-color: rgba(224, 244, 252, 0.85);
+  color: #101924;
+}
+
+.vaultButtonSaved:hover {
+  background: rgba(154, 208, 224, 0.98);
+  color: #0d151f;
+}
+
+.bookmarkIcon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* Barra Inferior Sobreposta na Capa (Tempo, Botão Hover, Metacritic) */
+.coverFooter {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Pílula Clara de Tempo (Canto Inferior Esquerdo) */
+.timeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(226, 236, 246, 0.92);
+  color: #16202e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(8, 12, 20, 0.35);
+  flex-shrink: 0;
+}
+
+.clockIcon {
+  width: 13px;
+  height: 13px;
+  color: #263549;
+  flex-shrink: 0;
+}
+
+/* Botão Central Flutuante ao Passar o Rato */
+.hoverAction {
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(214, 228, 242, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #141e2b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(8, 12, 20, 0.45);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.card:hover .hoverAction,
+.cardLink:focus-visible .hoverAction {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Selo Oficial Metacritic (Canto Inferior Direito) */
+.metacriticBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 24, 36, 0.88);
+  border: 1px solid rgba(163, 190, 140, 0.65);
+  box-shadow: 0 2px 8px rgba(6, 10, 18, 0.45);
+  flex-shrink: 0;
+}
+
+.metacriticLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a3be8c;
+}
+
+.metacriticScore {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #eceff4;
+}
+
+/* Plano B caso o jogo não tenha nota Metacritic */
+.ratingFallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 24, 36, 0.82);
+  border: 1px solid rgba(194, 216, 238, 0.28);
+  color: #d8dee9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Área Inferior: Título & Etiquetas de Género */
+.cardBody {
+  padding: 0.95rem 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.genreList {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.genrePill {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(148, 174, 202, 0.14);
+  border: 1px solid rgba(182, 206, 230, 0.16);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
