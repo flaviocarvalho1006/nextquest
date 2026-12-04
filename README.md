@@ -30,3 +30,22 @@ src/
 ├── services/       # Cliente Axios (api.js) e camada de persistência (vaultStorage.js)
 ├── App.jsx         # Configuração de rotas SPA
 └── index.css       # Design System global Nord Frost e reset acessível
+```
+
+---
+
+## Como Executar Localmente
+
+1. **Clonar o repositório:**
+   `git clone https://github.com/flaviocarvalho1006/nextquest.git`
+   `cd nextquest`
+
+2. **Instalar as dependências:**
+   `npm install`
+
+3. **Configurar a chave da RAWG API:**
+   - Cria uma chave gratuita em [rawg.io/apidocs](https://rawg.io/apidocs).
+   - Copia o ficheiro `.env.example` para `.env` e preenche a tua chave: `VITE_RAWG_API_KEY=a_tua_chave_aqui`
+
+4. **Iniciar o servidor de desenvolvimento:**
+   `npm run dev`
